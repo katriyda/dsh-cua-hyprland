@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/dsh-computer-use@0.3.0-rc.2'

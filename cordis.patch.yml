@@ -1,0 +1,16 @@
+# Dedicated computer use for this Hyprland desktop.
+#
+# Cua Driver keeps pixels and synthetic input, but on Wayland its window
+# identity is empty (no pid, 0×0 bounds), so every pid/window_id tool refuses.
+# Hyprland IPC supplies addresses, classes, pids, geometry and the tiling verbs;
+# AT-SPI supplies element addressing through those pids; `grim` captures one
+# window at its exact tiled rectangle.
+#
+# The registry row uses its own id because a profile may already carry one that
+# stays pending on Linux (the shipped one injects `cuaEnabled`, which only the
+# macOS and Windows providers publish).
+- insert:
+    - id: cua-provider-registry-hyprland
+      name: '@deepseek-ai/dsh-computer-use'
+    - id: cua-hyprland
+      name: '@local/dsh-cua-hyprland'

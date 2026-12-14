@@ -1,0 +1,29 @@
+{
+  "name": "@local/dsh-cua-hyprland",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/katriyda/dsh-cua-hyprland.git"
+  },
+  "description": "Computer use for a Hyprland Wayland desktop: Hyprland IPC supplies window identity, geometry and tiling verbs, AT-SPI supplies element addressing, the Cua Driver SDK supplies pixels and synthetic input.",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "atspi.py",
+    "cordis.patch.yml"
+  ],
+  "dependencies": {
+    "@deepseek-ai/dsh-computer-use": "0.3.0-rc.2",
+    "@trycua/cua-driver": "0.28.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

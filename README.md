@@ -46,6 +46,15 @@ cd ~/.dsh/profiles/web && pnpm install
 
 The bundle's patch mounts the computer-use registry and this provider. The registry row carries its own id because a profile may already ship one that stays `pending` on Linux — the stock registry injects `cuaEnabled`, which only the macOS and Windows providers publish.
 
+**Profiles that ship a cua runtime must disable it.** Shipped desktop-capable profiles carry a `cua-runtime` group whose registry never activates on Linux, yet it still claims the `computerUse` registration and the provider below then waits forever. Add this to the profile's `cordis.patch.yml`:
+
+```yaml
+- id: cua-runtime
+  disabled: true
+```
+
+Measured on this setup: with the group enabled the process never loads `libcua_driver_sdk.so` (the provider never mounts); with it disabled the driver loads immediately. Do not put this row inside the bundle's own patch — profiles without a `cua-runtime` group would log `patch: entry "cua-runtime" not found` on every boot.
+
 No launch-time environment is required: the plugin discovers the live Wayland socket, the Hyprland instance signature, the Xwayland display and the session bus under `/run/user/<uid>` itself.
 
 ## Tools
